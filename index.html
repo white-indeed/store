@@ -101,7 +101,6 @@
   .btn-cancel { flex:1; background:#f1f2f4; color:#303030; padding:11px; border-radius:8px; font-weight:600; border:1px solid #d1d5db; }
   .btn-pay { flex:1.4; background:#c9192b; color:#fff; padding:11px; border-radius:8px; font-weight:700; border:0; }
   .btn-pay:hover { background:#ad1424; }
-  .secure-note { text-align:center; font-size:11.5px; color:#6d7175; margin-top:12px; }
   .success-box { text-align:center; padding:10px 0 4px; }
   .success-ico { width:56px; height:56px; margin:0 auto 12px; border-radius:50%; background:#e4f7e8; color:#137a3a; display:grid; place-items:center; font-size:28px; font-weight:900; }
   .success-box h4 { margin:0 0 6px; font-size:17px; }
@@ -256,68 +255,39 @@
     </div>
 
     <div class="modal-body" id="payStep1">
-      <div class="amount-due">
-        <span class="lbl">Amount due</span>
-        <span class="val">331.6 BHD</span>
-      </div>
-
+      <div class="amount-due"><span class="lbl">Amount due</span><span class="val">331.6 BHD</span></div>
       <div class="pay-methods" id="payMethods">
-        <label class="pay-method selected" data-method="card">
-          <input type="radio" name="paymethod" value="card" checked>
-          <span class="pm-icon">💳</span>
-          <span class="pm-info"><span class="pm-name">Credit / Debit Card</span><span class="pm-sub">Visa, Mastercard, Amex</span></span>
-        </label>
-        <label class="pay-method" data-method="googlepay">
-          <input type="radio" name="paymethod" value="googlepay">
-          <span class="pm-icon">🅶</span>
-          <span class="pm-info"><span class="pm-name">Google Pay</span><span class="pm-sub">Pay with your Google account</span></span>
-        </label>
-        <label class="pay-method" data-method="paypal">
-          <input type="radio" name="paymethod" value="paypal">
-          <span class="pm-icon">🅿️</span>
-          <span class="pm-info"><span class="pm-name">PayPal</span><span class="pm-sub">Pay with your PayPal account</span></span>
-        </label>
-        <label class="pay-method" data-method="bank">
-          <input type="radio" name="paymethod" value="bank">
-          <span class="pm-icon">🏦</span>
-          <span class="pm-info"><span class="pm-name">Bank Transfer</span><span class="pm-sub">Direct transfer from your bank</span></span>
-        </label>
+        <label class="pay-method selected" data-method="card"><input type="radio" name="paymethod" value="card" checked><span class="pm-icon">💳</span><span class="pm-info"><span class="pm-name">Credit / Debit Card</span><span class="pm-sub">Visa, Mastercard, Amex</span></span></label>
+        <label class="pay-method" data-method="googlepay"><input type="radio" name="paymethod" value="googlepay"><span class="pm-icon">🅶</span><span class="pm-info"><span class="pm-name">Google Pay</span><span class="pm-sub">Pay with your Google account</span></span></label>
+        <label class="pay-method" data-method="paypal"><input type="radio" name="paymethod" value="paypal"><span class="pm-icon">🅿️</span><span class="pm-info"><span class="pm-name">PayPal</span><span class="pm-sub">Pay with your PayPal account</span></span></label>
+        <label class="pay-method" data-method="bank"><input type="radio" name="paymethod" value="bank"><span class="pm-icon">🏦</span><span class="pm-info"><span class="pm-name">Bank Transfer</span><span class="pm-sub">Direct transfer from your bank</span></span></label>
       </div>
 
       <div class="pm-details show" id="details-card">
-        <label>Card number</label>
-        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" inputmode="numeric" maxlength="19">
+        <label>Card number</label><input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" inputmode="numeric" maxlength="19">
         <div class="card-row">
           <div><label>Expiry (MM/YY)</label><input type="text" id="cardExpiry" placeholder="12/28" maxlength="5"></div>
           <div><label>CVC</label><input type="text" id="cardCVC" placeholder="123" maxlength="4" inputmode="numeric"></div>
         </div>
-        <label>Name on card</label>
-        <input type="text" id="cardName" placeholder="Full name">
+        <label>Name on card</label><input type="text" id="cardName" placeholder="Full name">
       </div>
 
       <div class="pm-details" id="details-googlepay">
-        <label>Google account email</label>
-        <input type="email" id="gpEmail" placeholder="you@gmail.com">
-        <label>Card linked to Google Pay</label>
-        <input type="text" id="gpCard" placeholder="•••• •••• •••• 1234">
+        <label>Google account email</label><input type="email" id="gpEmail" placeholder="you@gmail.com">
+        <label>Card linked to Google Pay</label><input type="text" id="gpCard" placeholder="•••• •••• •••• 1234">
         <p class="pm-note">You will be asked to confirm this payment in your Google Pay account.</p>
       </div>
 
       <div class="pm-details" id="details-paypal">
-        <label>PayPal email</label>
-        <input type="email" id="ppEmail" placeholder="you@email.com">
-        <label>PayPal password</label>
-        <input type="password" id="ppPass" placeholder="••••••••">
+        <label>PayPal email</label><input type="email" id="ppEmail" placeholder="you@email.com">
+        <label>PayPal password</label><input type="password" id="ppPass" placeholder="••••••••">
         <p class="pm-note">You will be redirected to PayPal to authorize the payment.</p>
       </div>
 
       <div class="pm-details" id="details-bank">
-        <label>Account holder name</label>
-        <input type="text" id="bankName" placeholder="Full name">
-        <label>IBAN / Account number</label>
-        <input type="text" id="bankIban" placeholder="BH00 0000 0000 0000 0000 00">
-        <label>Bank name</label>
-        <input type="text" id="bankBank" placeholder="Your bank">
+        <label>Account holder name</label><input type="text" id="bankName" placeholder="Full name">
+        <label>IBAN / Account number</label><input type="text" id="bankIban" placeholder="BH00 0000 0000 0000 0000 00">
+        <label>Bank name</label><input type="text" id="bankBank" placeholder="Your bank">
         <div class="bank-box">
           <div><span>Beneficiary</span><span>Shopify Payments Ltd.</span></div>
           <div><span>IBAN</span><span>BH67 SHOP 0000 1234 5678 90</span></div>
@@ -330,7 +300,6 @@
         <button class="btn-cancel" type="button" id="cancelPay">Cancel</button>
         <button class="btn-pay" type="button" id="confirmPay">Pay 331.6 BHD</button>
       </div>
-      <div class="secure-note">🔒 This is a demo interface. No real payment is processed.</div>
     </div>
 
     <div class="modal-body" id="payStep2" style="display:none">
@@ -338,9 +307,7 @@
         <div class="success-ico">✓</div>
         <h4>Payment submitted</h4>
         <p>Your payment of <strong>331.6 BHD</strong> has been received.<br>Our team will review your account within 7–10 business days.</p>
-        <div class="modal-actions" style="margin-top:20px">
-          <button class="btn-pay" type="button" id="donePay" style="flex:1">Done</button>
-        </div>
+        <div class="modal-actions" style="margin-top:20px"><button class="btn-pay" type="button" id="donePay" style="flex:1">Done</button></div>
       </div>
     </div>
   </div>
@@ -348,10 +315,7 @@
 
 <div class="side-overlay" id="sideOverlay">
   <div class="side-panel" role="dialog" aria-modal="true">
-    <div class="side-header">
-      <h3 id="sideTitle">Panel</h3>
-      <button class="modal-close" id="closeSide" aria-label="Close">×</button>
-    </div>
+    <div class="side-header"><h3 id="sideTitle">Panel</h3><button class="modal-close" id="closeSide" aria-label="Close">×</button></div>
     <div class="side-body" id="sideBody"></div>
   </div>
 </div>
@@ -388,11 +352,7 @@
   const sideBody = document.getElementById("sideBody");
   const closeSideBtn = document.getElementById("closeSide");
 
-  function openSide(title, html) {
-    sideTitle.textContent = title;
-    sideBody.innerHTML = html;
-    sideOverlay.classList.add("open");
-  }
+  function openSide(title, html) { sideTitle.textContent = title; sideBody.innerHTML = html; sideOverlay.classList.add("open"); }
   function closeSide() { sideOverlay.classList.remove("open"); }
   closeSideBtn.addEventListener("click", closeSide);
   sideOverlay.addEventListener("click", function(e) { if (e.target === sideOverlay) closeSide(); });
@@ -406,18 +366,13 @@
       <div class="toggle-row"><span>Submitted documents<small>None</small></span></div>
       <button class="side-save" id="reviewPayBtn" type="button">Go to payment</button>
     `);
-    setTimeout(function() {
-      const b = document.getElementById("reviewPayBtn");
-      if (b) b.addEventListener("click", function() { closeSide(); openModal(); });
-    }, 0);
+    setTimeout(function() { const b = document.getElementById("reviewPayBtn"); if (b) b.addEventListener("click", function() { closeSide(); openModal(); }); }, 0);
   });
 
   document.getElementById("btnSettings").addEventListener("click", function() {
     openSide("Settings", `
-      <label>Store name</label>
-      <input type="text" value="Your Store">
-      <label>Contact email</label>
-      <input type="email" value="admin@yourstore.com">
+      <label>Store name</label><input type="text" value="Your Store">
+      <label>Contact email</label><input type="email" value="admin@yourstore.com">
       <div class="row">
         <div><label>Currency</label><select><option selected>BHD (د.ب)</option><option>USD ($)</option><option>EUR (€)</option><option>GBP (£)</option></select></div>
         <div><label>Timezone</label><select><option selected>Asia/Bahrain (GMT+3)</option><option>UTC</option><option>Asia/Dubai (GMT+4)</option></select></div>
@@ -426,10 +381,7 @@
       <div class="toggle-row"><span>Two-factor authentication<small>Extra security on login</small></span><input type="checkbox" checked style="width:auto"></div>
       <button class="side-save" id="saveSettings" type="button">Save settings</button>
     `);
-    setTimeout(function() {
-      const b = document.getElementById("saveSettings");
-      if (b) b.addEventListener("click", function() { b.textContent = "Saved ✓"; setTimeout(function(){ b.textContent = "Save settings"; }, 1200); });
-    }, 0);
+    setTimeout(function() { const b = document.getElementById("saveSettings"); if (b) b.addEventListener("click", function() { b.textContent = "Saved ✓"; setTimeout(function(){ b.textContent = "Save settings"; }, 1200); }); }, 0);
   });
 
   function openAccounts() {
@@ -437,14 +389,10 @@
       <div class="account-item"><div class="account-avatar">AS</div><div><strong>Admin Store</strong><small>admin@yourstore.com · Owner</small></div></div>
       <div class="account-item"><div class="account-avatar" style="background:#e8eefc;color:#1a3d8f">WH</div><div><strong>White2346</strong><small>white2346@yourstore.com · Staff</small></div></div>
       <div class="account-item"><div class="account-avatar" style="background:#fde8ea;color:#8f1a2a">FN</div><div><strong>Finance Team</strong><small>finance@yourstore.com · Payouts only</small></div></div>
-      <label>Invite a new account</label>
-      <input type="email" placeholder="name@email.com">
+      <label>Invite a new account</label><input type="email" placeholder="name@email.com">
       <button class="side-save" id="inviteBtn" type="button">Send invite</button>
     `);
-    setTimeout(function() {
-      const b = document.getElementById("inviteBtn");
-      if (b) b.addEventListener("click", function() { b.textContent = "Invite sent ✓"; setTimeout(function(){ b.textContent = "Send invite"; }, 1200); });
-    }, 0);
+    setTimeout(function() { const b = document.getElementById("inviteBtn"); if (b) b.addEventListener("click", function() { b.textContent = "Invite sent ✓"; setTimeout(function(){ b.textContent = "Send invite"; }, 1200); }); }, 0);
   }
   document.getElementById("btnAccounts").addEventListener("click", openAccounts);
   document.getElementById("avatarTop").addEventListener("click", openAccounts);
